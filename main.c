@@ -9,24 +9,28 @@ typedef struct {
 int main(void)
 {
     Item items[5];
-    int i;
-    for (i = 0; i < 5; i++)
+    Item *p;
+
+    /* 構造体へのポインタ p を使い、アロー演算子で各メンバに読み込む */
+    for (p = items; p < items + 5; p++)
     {
-        scanf("%d %d %d", &items[i].id, &items[i].price, &items[i].qty);
+        scanf("%d %d %d", &p->id, &p->price, &p->qty);
     }
 
+    p = items;
     int total = 0;
-    int max_val = items[0].price * items[0].qty;
-    int max_id = items[0].id;
+    int max_val = p->price * p->qty;
+    int max_id = p->id;
 
-    for (i = 0; i < 5; i++)
+    /* 在庫金額 price*qty を合計し、最大の商品 id を探す */
+    for (p = items; p < items + 5; p++)
     {
-        int val = items[i].price * items[i].qty;
+        int val = p->price * p->qty;
         total += val;
         if (val > max_val)
         {
             max_val = val;
-            max_id = items[i].id;
+            max_id = p->id;
         }
     }
 
